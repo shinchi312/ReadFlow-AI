@@ -413,10 +413,10 @@ notification.delivery_log (id, user_id, book_id, type, status, sent_at)
   - [ ] Flyway migration: `auth.users`, `auth.sessions`
   - [ ] Publish `USER_AUTHENTICATED` to `user.lifecycle`
 
-- [ ] `api-gateway`:
-  - [ ] Route all `/api/**` traffic to downstream services
-  - [ ] JWT validation middleware (validate against `AUTH_JWT_SECRET`)
-  - [ ] Pass `X-User-Id` header to downstream services after validation
+- [x] `api-gateway`:
+  - [x] Route all `/api/**` traffic to downstream services
+  - [x] JWT validation middleware (validate against `AUTH_JWT_SECRET`)
+  - [x] Pass `X-User-Id` header to downstream services after validation
 
 **Verify:** `POST /api/auth/google/id-token` returns `{accessToken, refreshToken}`
 

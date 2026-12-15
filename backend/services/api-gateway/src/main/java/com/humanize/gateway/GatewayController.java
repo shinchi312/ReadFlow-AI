@@ -9,17 +9,14 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/api/gateway")
 public class GatewayController {
 
+    private final GatewayProperties properties;
+
+    public GatewayController(GatewayProperties properties) {
+        this.properties = properties;
+    }
+
     @GetMapping("/routes")
-    public Map<String, Object> routes() {
-        return Map.of(
-                "auth", "http://localhost:8081",
-                "library", "http://localhost:8082",
-                "ingestion", "http://localhost:8083",
-                "reader", "http://localhost:8084",
-                "activity", "http://localhost:8085",
-                "recommendation", "http://localhost:8086",
-                "notification", "http://localhost:8087",
-                "ai", "http://localhost:8088"
-        );
+    public Map<String, String> routes() {
+        return Map.copyOf(properties.getGateway().getRoutes());
     }
 }

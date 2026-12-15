@@ -24,3 +24,18 @@ management:
     web:
       exposure:
         include: health,info
+
+app:
+  auth:
+    jwt-secret: ${AUTH_JWT_SECRET:dev-secret-change-me}
+    issuer: ${AUTH_ISSUER:humanize-auth}
+  gateway:
+    routes:
+      auth: ${GATEWAY_AUTH_URL:http://localhost:8081}
+      library: ${GATEWAY_LIBRARY_URL:http://localhost:8082}
+      ingestion: ${GATEWAY_INGESTION_URL:http://localhost:8083}
+      reader: ${GATEWAY_READER_URL:http://localhost:8084}
+      activity: ${GATEWAY_ACTIVITY_URL:http://localhost:8085}
+      recommendation: ${GATEWAY_RECOMMENDATION_URL:http://localhost:8086}
+      notification: ${GATEWAY_NOTIFICATION_URL:http://localhost:8087}
+      ai: ${GATEWAY_AI_URL:http://localhost:8088}
